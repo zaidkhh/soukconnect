@@ -17,3 +17,5 @@ target-version = "py312"
 # E/W : style PEP 8 · F : erreurs (variables inutilisées…) · I : ordre des imports
 # N : nommage PEP 8 · B : pièges fréquents · UP : syntaxe moderne · SIM : simplifications
 select = ["E", "W", "F", "I", "N", "B", "UP", "SIM"]
+# N818 impose le suffixe « Error » aux exceptions : nos noms métier sont en français.
+ignore = ["N818"]
