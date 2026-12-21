@@ -1,0 +1,19 @@
+[project]
+name = "soukconnect"
+version = "0.1.0"
+description = "Plateforme SaaS de vente en ligne pour les coopératives d'artisans marocains"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W : style PEP 8 · F : erreurs (variables inutilisées…) · I : ordre des imports
+# N : nommage PEP 8 · B : pièges fréquents · UP : syntaxe moderne · SIM : simplifications
+select = ["E", "W", "F", "I", "N", "B", "UP", "SIM"]
