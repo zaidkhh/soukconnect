@@ -4,7 +4,7 @@ Plateforme SaaS de vente en ligne pour les coopératives d'artisans marocains.
 Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA, Settat).
 
 ## Binôme
-
+ Projet réalisé seul.
 | Nom | Compte GitHub | Rôle au TP1 |
 |ZAID KHALIL|zaidkhh|pilote et copilote|
 
