@@ -6,18 +6,19 @@ import pytest
 from soukconnect.client import Client
 from soukconnect.commande import Commande, StatutCommande
 from soukconnect.exceptions import PanierVide, StockInsuffisant, TransitionInterdite
+from soukconnect.paiement import PaiementLivraison
 from soukconnect.panier import Panier
-from soukconnect.produit import Produit
+from soukconnect.produit import Produit, ProduitEnStock
 
 YOUSSEF = Client("Youssef Alaoui", "youssef@example.ma", "Casablanca")
 
 
 def huile(stock: int = 10) -> Produit:
-    return Produit("ARG-250", "Huile d'argan 250 ml", Decimal("149.90"), stock)
+    return ProduitEnStock("ARG-250", "Huile d'argan 250 ml", Decimal("149.90"), stock)
 
 
 def tapis(stock: int = 2) -> Produit:
-    return Produit("TAP-01", "Tapis Azilal 2 × 1 m", Decimal("1200.00"), stock)
+    return ProduitEnStock("TAP-01", "Tapis Azilal 2 × 1 m", Decimal("1200.00"), stock)
 
 
 def commande_de(*achats: tuple[Produit, int]) -> Commande:
@@ -81,7 +82,7 @@ def test_livraison_gratuite_au_dela_de_500():
 
 def test_cycle_de_vie_normal():
     commande = commande_de((huile(), 1))
-    commande.payer()
+    commande.payer(PaiementLivraison())
     commande.expedier()
     commande.livrer()
     assert commande.statut is StatutCommande.LIVREE
@@ -96,7 +97,7 @@ def test_on_ne_peut_pas_expedier_une_commande_non_payee():
 
 def test_on_ne_peut_pas_annuler_une_commande_expediee():
     commande = commande_de((huile(), 1))
-    commande.payer()
+    commande.payer(PaiementLivraison())
     commande.expedier()
     with pytest.raises(TransitionInterdite):
         commande.annuler()
