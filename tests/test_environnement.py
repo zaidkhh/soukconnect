@@ -16,8 +16,8 @@ def test_le_paquet_a_une_version():
 
 
 def test_formater_prix_en_dirhams():
-    assert formater_prix(Decimal("149.9")) == "149.90 DH"
+    assert formater_prix(Decimal("149.9")) == "149,90 DH"
 
 
 def test_formater_prix_avec_separateur_de_milliers():
-    assert formater_prix(Decimal("1249.5")) == "1 249.50 DH"
+    assert formater_prix(Decimal("1249.5")) == "1 249,50 DH"
